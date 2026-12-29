@@ -33,6 +33,8 @@ def main():
     
     if latest is None:
         print('No latest file.', file=sys.stderr)
+    elif opts.print_name:
+        print(os.path.basename(latest))
     else:
         open_file(opts, latest)
 
@@ -56,6 +58,8 @@ def parse_args():
                         help="find the latest using each file's basename (case insensitive)")
     parser.add_argument('-o', '--os', action='store', default=get_default_os(), metavar='OS', dest='os',
                         help='Specify the operating system.  Can only be used during dry runs. (default:  %(default)s)')
+    parser.add_argument('-p', '--print', action='store_true', dest='print_name',
+                        help="Print the latest file's basename without opening it.")
     
     opts = parser.parse_args()
     opts.directories = set([os.getcwd()]) if not opts.directories else set(opts.directories)
